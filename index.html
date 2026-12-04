@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Люмен — кино и сериалы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f1f;--bg2:#151833;--card:#1c2040;--tx:#f3efe8;--mut:#a3a6c4;--ac:#ff5a85;--ac2:#3de0c4;--ln:#2a2f57;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f3ee;--bg2:#ece8e0;--card:#fff;--tx:#1a1c33;--mut:#5d6082;--ln:#d9d4c8;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f6f3ee;--bg2:#ece8e0;--card:#fff;--tx:#1a1c33;--mut:#5d6082;--ln:#d9d4c8;color-scheme:light}
+:root[data-theme="dark"]{--bg:#0d0f1f;--bg2:#151833;--card:#1c2040;--tx:#f3efe8;--mut:#a3a6c4;--ln:#2a2f57;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.5 Manrope,system-ui,sans-serif;display:flex}
+h1,h2,h3,.logo{font-family:Unbounded,Manrope,sans-serif;font-weight:500}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
+nav{width:232px;flex:none;background:var(--bg2);border-right:1px solid var(--ln);padding:24px 16px;display:flex;flex-direction:column;gap:4px;overflow:auto}
+.logo{font-size:22px;padding:0 12px 20px;display:flex;gap:10px;align-items:center}
+.logo i{width:22px;height:22px;border-radius:50%;background:conic-gradient(var(--ac),var(--ac2),var(--ac));display:block}
+nav button{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:12px;color:var(--mut);text-align:left;font-weight:500}
+nav button:hover{background:var(--card);color:var(--tx)}
+nav button.on{background:var(--card);color:var(--tx);box-shadow:inset 3px 0 var(--ac)}
+nav .sp{flex:1}
+main{flex:1;overflow-y:auto;min-width:0}
+.top{position:sticky;top:0;z-index:5;display:flex;gap:14px;align-items:center;padding:14px 32px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px)}
+.search{flex:1;max-width:460px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--ln);border-radius:999px;padding:0 16px}
+.search input{flex:1;background:none;border:0;color:var(--tx);font:inherit;padding:10px 0;outline:0}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#10122a;background:var(--ac2)}
+.pad{padding:8px 32px 56px}
+.hero{position:relative;border-radius:24px;overflow:hidden;min-height:380px;padding:40px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;margin-bottom:12px}
+.hero h1{font-size:clamp(28px,4.4vw,52px);line-height:1.1;max-width:14em}
+.hero p{max-width:34em;color:#ece8f5}
+.hero .meta,.meta{color:var(--mut);font-size:14px;display:flex;gap:12px;flex-wrap:wrap}
+.hero .meta{color:#d4d0e6}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.b{padding:12px 22px;border-radius:999px;font-weight:700;background:var(--ac);color:#fff}
+.b.g{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);color:#fff}
+.b.o{background:var(--card);color:var(--tx);border:1px solid var(--ln)}
+.b:hover{filter:brightness(1.1)}
+.row{margin-top:28px}
+.row h2{font-size:18px;margin-bottom:12px}
+.rail{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.card{flex:none;width:168px;scroll-snap-align:start;text-align:left;display:block}
+.grid .card{width:auto}
+.poster{aspect-ratio:2/3;border-radius:16px;position:relative;overflow:hidden;padding:12px;display:flex;align-items:flex-end;font:500 15px/1.2 Unbounded,sans-serif;color:#fff;transition:transform .2s}
+.card:hover .poster{transform:translateY(-4px)}
+.poster:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.6))}
+.poster span{position:relative}
+.card small{display:block;color:var(--mut);margin-top:6px;font-size:13px}
+.tag{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;font:700 12px Manrope;padding:3px 8px;border-radius:8px;z-index:1}
+.panel{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:24px;margin-top:16px}
+.panel h3{font-size:16px;margin-bottom:14px}
+.set{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--ln)}
+.set:first-of-type{border-top:0}
+.set small{display:block;color:var(--mut)}
+.sw{width:46px;height:26px;border-radius:999px;background:var(--ln);position:relative;flex:none;transition:background .2s}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw[aria-checked=true]{background:var(--ac)}
+.sw[aria-checked=true]:after{transform:translateX(20px)}
+select{background:var(--bg2);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font:inherit}
+.seg{display:flex;gap:8px}
+.dot{width:28px;height:28px;border-radius:50%;border:3px solid transparent}
+.dot.on{border-color:var(--tx)}
+.profs{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}
+.pf{text-align:center;color:var(--mut)}
+.pf .av{width:76px;height:76px;font-size:28px;margin:0 auto 6px;border:3px solid transparent}
+.pf.on .av{border-color:var(--tx)}.pf.on{color:var(--tx)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.plan{border:1px solid var(--ln);border-radius:16px;padding:18px}
+.plan.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.plan b{font:500 20px Unbounded,sans-serif}
+.plan ul{padding-left:18px;color:var(--mut);margin:8px 0 12px;font-size:14px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
+.stat b{display:block;font:500 26px Unbounded,sans-serif}
+.stat span{color:var(--mut);font-size:13px}
+.mask{position:fixed;inset:0;z-index:20;background:rgba(5,6,16,.72);display:none;align-items:center;justify-content:center;padding:20px}
+.mask.show{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--ln);border-radius:24px;max-width:720px;width:100%;max-height:90vh;overflow:auto}
+.modal .cover{height:240px;padding:24px;display:flex;align-items:flex-end;position:relative}
+.modal .cover h2{font-size:30px;color:#fff;position:relative}
+.modal .cover:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.6))}
+.modal .body{padding:24px;display:grid;gap:14px}
+.x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;z-index:2}
+.player{width:min(960px,100%);aspect-ratio:16/9;border-radius:20px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:#fff}
+.bar{height:6px;background:rgba(255,255,255,.3);border-radius:9px;overflow:hidden;margin:12px 0 8px}
+.bar i{display:block;height:100%;width:0;background:var(--ac)}
+.pc{display:flex;gap:16px;align-items:center}
+.pp{width:46px;height:46px;border-radius:50%;background:#fff;color:#111;font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(30px);opacity:0;background:var(--tx);color:var(--bg);padding:11px 20px;border-radius:999px;z-index:30;transition:.25s;pointer-events:none;font-weight:700}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.empty{text-align:center;color:var(--mut);padding:60px 0}
+@media(max-width:760px){
+body{flex-direction:column-reverse}
+nav{width:100%;flex-direction:row;border:0;border-top:1px solid var(--ln);padding:6px;justify-content:space-around;gap:0}
+nav .logo,nav .sp,nav .lbl,nav .opt{display:none}
+nav button{flex-direction:column;gap:2px;font-size:11px;padding:6px 8px}
+.top,.pad{padding-left:16px;padding-right:16px}
+.hero{padding:22px;min-height:320px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav id="nav" aria-label="Разделы"></nav>
+<main id="main">
+ <div class="top">
+  <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Название, жанр, год" aria-label="Поиск"></label>
+  <button class="av" id="topav" aria-label="Профиль"></button>
+ </div>
+ <div class="pad" id="view"></div>
+</main>
+<div class="mask" id="mask"><div id="box"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const FILMS=[
+{id:1,t:"Тихая гавань",k:"movie",g:"Драма",y:2025,r:8.4,d:"Врач возвращается в рыбацкий посёлок, где за одну ночь меняется судьба всех жителей.",h:210,dur:"2 ч 04 мин"},
+{id:2,t:"Ночной экспресс",k:"movie",g:"Триллер",y:2026,r:7.9,d:"Поезд без остановок идёт сквозь метель, а один из пассажиров знает, чем всё закончится.",h:340,dur:"1 ч 51 мин"},
+{id:3,t:"Соль и ветер",k:"series",g:"Драма",y:2026,r:8.8,d:"Три поколения семьи делят старый маяк и тайну, о которой молчали сорок лет.",h:190,dur:"2 сезона"},
+{id:4,t:"Код «Орион»",k:"series",g:"Фантастика",y:2025,r:8.2,d:"Команда инженеров получает сигнал с орбиты, которую никто не запускал.",h:265,dur:"3 сезона"},
+{id:5,t:"Лис и звёзды",k:"kids",g:"Мультфильм",y:2025,r:8.0,d:"Маленький лис отправляется за облака, чтобы вернуть звёзды на небо.",h:30,dur:"1 ч 32 мин"},
+{id:6,t:"Город под дождём",k:"movie",g:"Детектив",y:2024,r:7.6,d:"Следователь расследует исчезновение, пока дождь не прекращается уже девятый день.",h:225,dur:"1 ч 58 мин"},
+{id:7,t:"Мастерская чудес",k:"kids",g:"Приключения",y:2026,r:7.8,d:"Дружная компания изобретателей чинит всё, что ломается в их городке.",h:150,dur:"4 сезона"},
+{id:8,t:"Последний рейс",k:"series",g:"Триллер",y:2026,r:8.5,d:"Авиадиспетчеры одной ночью ведут к земле самолёт, которого нет на радарах.",h:0,dur:"1 сезон"},
+{id:9,t:"Лето в Сочи",k:"movie",g:"Комедия",y:2025,r:7.3,d:"Двое незнакомцев перепутали бронь на один домик и не собираются уступать.",h:45,dur:"1 ч 44 мин"},
+{id:10,t:"Эхо глубины",k:"movie",g:"Фантастика",y:2026,r:8.1,d:"Океанолог слышит со дна голос, который называет её по имени.",h:200,dur:"2 ч 12 мин"},
+{id:11,t:"Кухня № 5",k:"series",g:"Комедия",y:2025,r:7.7,d:"Шумная коммуналка превращает любой семейный ужин в маленький праздник.",h:20,dur:"5 сезонов"},
+{id:12,t:"Дикая тропа",k:"series",g:"Документальный",y:2026,r:8.6,d:"Экспедиция проходит весь Алтай пешком и показывает места, где нет дорог.",h:130,dur:"1 сезон"},
+{id:13,t:"Робот Топа",k:"kids",g:"Мультфильм",y:2024,r:7.5,d:"Добрый робот учится дружить и заодно спасает свой двор от скуки.",h:300,dur:"3 сезона"},
+{id:14,t:"Полночь в Праге",k:"movie",g:"Романтика",y:2025,r:7.9,d:"Переводчица и музыкант встречаются в городе, где часы идут по-своему.",h:320,dur:"1 ч 49 мин"}];
+const NAV=[["home","⌂","Главная"],["movie","▶","Фильмы"],["series","▤","Сериалы"],["kids","☺","Детям"],["list","♡","Моё"],["profile","◉","Профиль"],["settings","⚙","Настройки"]];
+const PROFS=[["Алекс","#3de0c4"],["Мария","#ff9ec0"],["Дети","#ffd166"]];
+const ACC={"Коралл":["#ff5a85","#3de0c4"],"Бирюза":["#2fd0b5","#ffb347"],"Сирень":["#9b8cff","#5be3a6"]};
+let S={list:[3,10],hist:[1,4],prof:0,theme:"auto",acc:"Коралл",auto:true,next:true,subs:true,q:"1080p",lang:"Русский",plan:1,kid:false,notif:true};
+try{Object.assign(S,JSON.parse(localStorage.getItem("lumen")||"{}"))}catch(e){}
+const $=s=>document.querySelector(s);
+const save=()=>{try{localStorage.setItem("lumen",JSON.stringify(S))}catch(e){}};
+const bg=(h,a=0)=>`linear-gradient(${150+a}deg,hsl(${h} 70% 42%),hsl(${(h+50)%360} 60% 18%))`;
+const poster=f=>`<button class="card" data-o="${f.id}"><div class="poster" style="background:${bg(f.h)}"><span class="tag">★ ${f.r}</span><span>${f.t}</span></div><small>${f.g}, ${f.y}</small></button>`;
+const rail=(t,a)=>a.length?`<section class="row"><h2>${t}</h2><div class="rail">${a.map(poster).join("")}</div></section>`:"";
+const by=id=>FILMS.find(f=>f.id==id);
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2000)}
+function applyTheme(){const r=document.documentElement;S.theme==="auto"?r.removeAttribute("data-theme"):r.dataset.theme=S.theme;const[a,b]=ACC[S.acc];r.style.setProperty("--ac",a);r.style.setProperty("--ac2",b)}
+function pool(){return S.kid?FILMS.filter(f=>f.k==="kids"):FILMS}
+function drawNav(v){$("#nav").innerHTML=`<div class="logo"><i></i>Люмен</div>`+NAV.map(([k,i,l],n)=>`${n==5?'<div class="sp"></div>':""}<button data-v="${k}" class="${k==v?"on":""}" ${k==v?'aria-current="page"':""}><span aria-hidden="true">${i}</span>${l}</button>`).join("");
+ $("#topav").textContent=PROFS[S.prof][0][0];$("#topav").style.background=PROFS[S.prof][1]}
+const views={
+home(){const p=pool(),h=p.find(f=>f.id===3)||p[0];
+ return `<div class="hero" style="background:${bg(h.h,-20)}"><div class="meta"><span>Новинка сезона</span><span>★ ${h.r}</span><span>${h.g}</span><span>${h.dur}</span></div><h1>${h.t}</h1><p>${h.d}</p><div class="btns"><button class="b" data-p="${h.id}">▶ Смотреть</button><button class="b g" data-o="${h.id}">Подробнее</button></div></div>`
+ +rail("Продолжить просмотр",S.hist.map(by).filter(f=>p.includes(f)))+rail("Популярное сегодня",[...p].sort((a,b)=>b.r-a.r).slice(0,8))+rail("Новинки 2026",p.filter(f=>f.y===2026))+rail("Моё",S.list.map(by).filter(f=>p.includes(f)))+rail("Фантастика и триллеры",p.filter(f=>["Фантастика","Триллер"].includes(f.g)))},
+movie(){return sect("Фильмы",pool().filter(f=>f.k==="movie"))},
+series(){return sect("Сериалы",pool().filter(f=>f.k==="series"))},
+kids(){return sect("Детям",FILMS.filter(f=>f.k==="kids"))},
+list(){const a=S.list.map(by);return a.length?sect("Моё",a):`<h2 style="margin:20px 0">Моё</h2><div class="empty">Здесь пока пусто. Откройте любой фильм и нажмите «В моё».</div>`},
+search(){const q=S.search.toLowerCase();return sect(`Результаты: «${S.search}»`,pool().filter(f=>(f.t+f.g+f.y+f.d).toLowerCase().includes(q)),"Ничего не найдено. Попробуйте другое слово или жанр.")},
+profile(){const pl=[["Базовый","299 ₽",["HD 720p","1 экран","С рекламой"]],["Стандарт","499 ₽",["Full HD","2 экрана","Без рекламы"]],["Семейный","749 ₽",["4K HDR","5 экранов","Загрузки"]]];
+ return `<h2 style="margin:20px 0 4px">Профиль</h2><div class="panel"><h3>Кто смотрит</h3><div class="profs">${PROFS.map((p,i)=>`<button class="pf ${i==S.prof?"on":""}" data-pf="${i}"><div class="av" style="background:${p[1]}">${p[0][0]}</div>${p[0]}</button>`).join("")}</div></div>
+ <div class="panel"><h3>Ваша активность</h3><div class="stat"><div><b>${S.hist.length+17}</b><span>просмотрено</span></div><div><b>${S.list.length}</b><span>в «Моё»</span></div><div><b>46 ч</b><span>за месяц</span></div></div></div>
+ <div class="panel"><h3>Подписка</h3><div class="plans">${pl.map((p,i)=>`<div class="plan ${i==S.plan?"on":""}"><b>${p[1]}</b><span style="color:var(--mut)"> / мес</span><div style="font-weight:700;margin-top:4px">${p[0]}</div><ul>${p[2].map(x=>`<li>${x}</li>`).join("")}</ul><button class="b ${i==S.plan?"o":""}" data-plan="${i}">${i==S.plan?"Ваш тариф":"Перейти"}</button></div>`).join("")}</div></div>`},
+settings(){const sw=(k,t,s)=>`<div class="set"><div>${t}<small>${s}</small></div><button class="sw" role="switch" aria-checked="${S[k]}" aria-label="${t}" data-sw="${k}"></button></div>`;
+ return `<h2 style="margin:20px 0 4px">Настройки</h2><div class="panel"><h3>Оформление</h3><div class="set"><div>Тема<small>Светлая, тёмная или как в системе</small></div><select data-sel="theme" aria-label="Тема">${[["auto","Как в системе"],["dark","Тёмная"],["light","Светлая"]].map(o=>`<option value="${o[0]}" ${S.theme==o[0]?"selected":""}>${o[1]}</option>`).join("")}</select></div>
+ <div class="set"><div>Цвет акцента<small>${S.acc}</small></div><div class="seg">${Object.entries(ACC).map(([n,c])=>`<button class="dot ${S.acc==n?"on":""}" style="background:${c[0]}" data-acc="${n}" aria-label="${n}"></button>`).join("")}</div></div></div>
+ <div class="panel"><h3>Воспроизведение</h3>${sw("auto","Автозапуск трейлеров","Трейлер стартует при наведении")}${sw("next","Следующая серия","Включать автоматически через 5 секунд")}${sw("subs","Субтитры","Показывать по умолчанию")}
+ <div class="set"><div>Качество видео<small>Влияет на расход трафика</small></div><select data-sel="q" aria-label="Качество">${["Авто","720p","1080p","4K"].map(o=>`<option ${S.q==o?"selected":""}>${o}</option>`).join("")}</select></div>
+ <div class="set"><div>Язык интерфейса<small>Озвучка выбирается в плеере</small></div><select data-sel="lang" aria-label="Язык">${["Русский","English","Қазақша"].map(o=>`<option ${S.lang==o?"selected":""}>${o}</option>`).join("")}</select></div></div>
+ <div class="panel"><h3>Аккаунт</h3>${sw("kid","Детский режим","Показывать только раздел «Детям»")}${sw("notif","Уведомления","О новых сериях и новинках")}
+ <div class="set"><div>История просмотров<small>Очистит «Продолжить просмотр»</small></div><button class="b o" data-clear>Очистить</button></div></div>`}};
+function sect(t,a,e="В этом разделе пока ничего нет."){return `<h2 style="margin:20px 0 14px">${t}</h2>`+(a.length?`<div class="grid">${a.map(poster).join("")}</div>`:`<div class="empty">${e}</div>`)}
+let cur="home";
+function go(v,keep){if(!views[v])v="home";cur=v;if(!keep){S.search="";$("#q").value=""}drawNav(v==="search"?"":v);$("#view").innerHTML=views[v]();$("#main").scrollTop=0;if(location.hash!=="#"+v&&v!=="search")history.replaceState(null,"","#"+v)}
+function openM(h){$("#box").innerHTML=h;$("#mask").classList.add("show")}
+function closeM(){$("#mask").classList.remove("show");$("#box").innerHTML="";clearInterval(window._pl)}
+function detail(id){const f=by(id),on=S.list.includes(id);
+ openM(`<div class="modal" role="dialog" aria-modal="true" aria-label="${f.t}"><div class="cover" style="background:${bg(f.h)}"><button class="x" data-close aria-label="Закрыть">✕</button><h2>${f.t}</h2></div><div class="body"><div class="meta"><span>★ ${f.r}</span><span>${f.y}</span><span>${f.g}</span><span>${f.dur}</span></div><p>${f.d}</p><div class="btns"><button class="b" data-p="${id}">▶ Смотреть</button><button class="b o" data-fav="${id}">${on?"✓ В моём списке":"+ В моё"}</button></div></div></div>`)}
+function play(id){const f=by(id);if(!S.hist.includes(id))S.hist.unshift(id);save();let p=0;
+ openM(`<div class="player" style="background:${bg(f.h,30)}"><button class="x" data-close aria-label="Закрыть">✕</button><h2 style="font-size:22px">${f.t}</h2><div class="bar"><i id="pg"></i></div><div class="pc"><button class="pp" id="pb" aria-label="Пауза">❚❚</button><span id="tm">0:00</span><span style="flex:1"></span><span>${S.q} · ${S.lang}${S.subs?" · субтитры":""}</span></div></div>`);
+ let run=true;const tick=()=>{if(!run)return;p=Math.min(100,p+.5);$("#pg").style.width=p+"%";const s=Math.floor(p*54);$("#tm").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+ window._pl=setInterval(tick,300);$("#pb").onclick=e=>{run=!run;e.target.textContent=run?"❚❚":"▶"}}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-v],[data-o],[data-p],[data-close],[data-fav],[data-pf],[data-plan],[data-sw],[data-acc],[data-clear]");
+ if(!t){if(e.target.id==="mask")closeM();return}
+ const d=t.dataset;
+ if(d.v)go(d.v);
+ else if(d.o!==undefined)detail(+d.o);
+ else if(d.p!==undefined){closeM();play(+d.p)}
+ else if(d.close!==undefined)closeM();
+ else if(d.fav){const id=+d.fav,i=S.list.indexOf(id);i<0?S.list.push(id):S.list.splice(i,1);save();t.textContent=i<0?"✓ В моём списке":"+ В моё";toast(i<0?"Добавлено в «Моё»":"Убрано из «Моё»");if(cur==="list"||cur==="home")go(cur,1)}
+ else if(d.pf!==undefined){S.prof=+d.pf;S.kid=S.prof===2;save();go("profile");toast("Профиль: "+PROFS[S.prof][0])}
+ else if(d.plan!==undefined){S.plan=+d.plan;save();go("profile");toast("Тариф изменён")}
+ else if(d.sw){S[d.sw]=!S[d.sw];save();go("settings",1);toast("Сохранено")}
+ else if(d.acc){S.acc=d.acc;save();applyTheme();go("settings",1)}
+ else if(d.clear!==undefined){S.hist=[];save();toast("История очищена")}});
+document.addEventListener("change",e=>{const k=e.target.dataset.sel;if(!k)return;S[k]=e.target.value;save();if(k==="theme")applyTheme();toast("Сохранено")});
+$("#q").addEventListener("input",e=>{const v=e.target.value.trim();if(v){S.search=v;go("search",1)}else go("home")});
+$("#topav").onclick=()=>go("profile");
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
+window.addEventListener("hashchange",()=>go(location.hash.slice(1)||"home"));
+applyTheme();go(location.hash.slice(1)||"home");
+</script>
+</body>
+</html>
